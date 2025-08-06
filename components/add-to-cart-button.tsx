@@ -23,6 +23,7 @@ interface AddToCartButtonProps {
   variant?: "default" | "outline" | "secondary"
   size?: "sm" | "default" | "lg"
   className?: string
+  quantity?: number
 }
 
 export function AddToCartButton({
@@ -30,10 +31,11 @@ export function AddToCartButton({
   variant = "default",
   size = "default",
   className = "",
+  quantity = 1,
 }: AddToCartButtonProps) {
   const [isAdding, setIsAdding] = useState(false)
   const [justAdded, setJustAdded] = useState(false)
-  const { addItem } = useCart()
+  const { addItem, updateQuantity } = useCart()
   const { isAuthenticated } = useAuth()
   const { toast } = useToast()
   const router = useRouter()
@@ -61,6 +63,7 @@ export function AddToCartButton({
       // Simulate API call delay
       await new Promise((resolve) => setTimeout(resolve, 300))
 
+      // Add item first (this will add with quantity 1 or increment by 1)
       addItem({
         id: product.id,
         name: product.name,
@@ -70,6 +73,11 @@ export function AddToCartButton({
         category: product.category,
         inStock: product.inStock,
       })
+      
+      // If quantity > 1, update to the desired quantity
+      if (quantity > 1) {
+        updateQuantity(product.id, quantity)
+      }
 
       setJustAdded(true)
 

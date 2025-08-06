@@ -223,7 +223,11 @@ export default function SupplierSignUp() {
 
               {/* Terms and Conditions */}
               <div className="flex items-start space-x-2">
-                <Checkbox id="terms" checked={agreedToTerms} onCheckedChange={setAgreedToTerms} />
+                <Checkbox 
+                  id="terms" 
+                  checked={agreedToTerms} 
+                  onCheckedChange={(checked) => setAgreedToTerms(checked === true)} 
+                />
                 <Label htmlFor="terms" className="text-sm leading-relaxed">
                   I agree to the{" "}
                   <Link href="/supplier/terms" className="text-green-600 hover:text-green-700">
