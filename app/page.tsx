@@ -73,7 +73,7 @@ export default function HomePage() {
   const totalMessages = messages.length
   const activeChats = new Set(messages.map((m) => m.productId)).size
   const negotiations = messages.filter(
-    (m) => m.content.toLowerCase().includes("price") || m.content.toLowerCase().includes("negotiate"),
+    (m) => m.message.toLowerCase().includes("price") || m.message.toLowerCase().includes("negotiate"),
   ).length
 
   return (

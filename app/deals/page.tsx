@@ -406,6 +406,7 @@ export default function DealsPage() {
                       name: deal.name,
                       price: deal.price,
                       image: deal.image,
+                      category: deal.category,
                       inStock: deal.inStock,
                     }}
                     className="w-full bg-red-500 hover:bg-red-600"
