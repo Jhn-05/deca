@@ -180,6 +180,7 @@ export default function AdminDeals() {
     const deal = {
       id: deals.length + 1,
       ...newDeal,
+      dealPrice: Number.parseInt(newDeal.dealPrice), // Convert string to number
       productName: "Sample Product", // In real app, fetch from product ID
       productImage: "/placeholder.svg?height=60&width=60",
       originalPrice: 200000, // In real app, fetch from product
