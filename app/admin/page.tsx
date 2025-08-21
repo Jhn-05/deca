@@ -170,7 +170,7 @@ export default function AdminDashboard() {
       <div className="p-6">
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Dashboard</h1>
-          <p className="text-muted-foreground">Welcome back! Here's what's happening with your store.</p>
+          <p className="text-muted-foreground">Welcome back! Here&apos;s what&apos;s happening with your store.</p>
         </div>
 
         {/* Stats Cards */}

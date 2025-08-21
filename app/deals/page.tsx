@@ -437,7 +437,7 @@ export default function DealsPage() {
 
         {/* Call to Action */}
         <div className="mt-12 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg p-8 text-center">
-          <h2 className="text-2xl font-bold mb-2">Don't Miss Out!</h2>
+          <h2 className="text-2xl font-bold mb-2">Don&apos;t Miss Out!</h2>
           <p className="text-lg opacity-90 mb-4">New deals are added daily. Check back often for the latest offers.</p>
           <Button variant="secondary" size="lg">
             <Link href="/products">Browse All Products</Link>

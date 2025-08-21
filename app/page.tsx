@@ -1,6 +1,7 @@
 "use client"
 import { useState } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { Search, ShoppingCart, User, MessageCircle, TrendingUp, Package, Users, BarChart3 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -270,9 +271,11 @@ export default function HomePage() {
               <Card key={product.id} className="hover:shadow-lg transition-shadow">
                 <CardContent className="p-0">
                   <div className="relative">
-                    <img
+                    <Image
                       src={product.image || "/placeholder.svg"}
                       alt={product.name}
+                      width={200}
+                      height={200}
                       className="w-full h-48 object-cover rounded-t-lg"
                     />
                     <Badge className="absolute top-2 left-2">{product.badge}</Badge>

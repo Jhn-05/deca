@@ -111,7 +111,7 @@ export default function SupplierSignIn() {
 
             <div className="mt-6 text-center">
               <p className="text-sm text-gray-600">
-                Don't have a supplier account?{" "}
+                Don&apos;t have a supplier account?{" "}
                 <Link href="/supplier/signup" className="text-green-600 hover:text-green-700 font-medium">
                   Sign up here
                 </Link>

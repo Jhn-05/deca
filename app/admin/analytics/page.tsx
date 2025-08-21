@@ -109,7 +109,7 @@ export default function AdminAnalytics() {
       <div className="p-6">
         <div className="mb-8">
           <h1 className="text-3xl font-bold">Analytics</h1>
-          <p className="text-muted-foreground">Track your store's performance and growth</p>
+          <p className="text-muted-foreground">Track your store&apos;s performance and growth</p>
         </div>
 
         {/* Key Metrics */}
