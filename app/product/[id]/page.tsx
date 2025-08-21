@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
+import Image from "next/image"
 import { ArrowLeft, Star, Truck, Shield, RefreshCw, Share2, Heart } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -129,7 +130,7 @@ export default function ProductPage() {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">Product Not Found</h1>
-          <p className="text-gray-600 mb-8">The product you're looking for doesn't exist.</p>
+          <p className="text-gray-600 mb-8">The product you&apos;re looking for doesn&apos;t exist.</p>
           <Link href="/products">
             <Button>Browse Products</Button>
           </Link>
@@ -172,9 +173,11 @@ export default function ProductPage() {
           {/* Product Images */}
           <div className="space-y-4">
             <div className="aspect-square bg-white rounded-lg overflow-hidden">
-              <img
+              <Image
                 src={product.images[selectedImage] || "/placeholder.svg"}
                 alt={product.name}
+                width={500}
+                height={500}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -187,9 +190,11 @@ export default function ProductPage() {
                     selectedImage === index ? "border-green-600" : "border-gray-200"
                   }`}
                 >
-                  <img
+                  <Image
                     src={image || "/placeholder.svg"}
                     alt={`${product.name} ${index + 1}`}
+                    width={80}
+                    height={80}
                     className="w-full h-full object-cover"
                   />
                 </button>

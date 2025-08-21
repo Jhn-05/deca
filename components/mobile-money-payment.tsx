@@ -139,7 +139,7 @@ export function MobileMoneyPayment({ provider, amount, onSuccess, onError }: Mob
                 <p>
                   2. Or dial <strong>{config.ussd}</strong> on your {provider === "airtel" ? "Airtel" : "TNM"} phone
                 </p>
-                <p>3. Select "Send Money" or "Pay Bill"</p>
+                <p>3. Select &quot;Send Money&quot; or &quot;Pay Bill&quot;</p>
                 <p>
                   4. Enter merchant code: <strong>{config.merchantCode}</strong>
                 </p>

@@ -3,6 +3,7 @@
 import type React from "react"
 
 import { useState, useEffect, useRef } from "react"
+import Image from "next/image"
 import { X, Send, Phone, Video, MoreVertical, Smile, MessageCircle } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -113,7 +114,7 @@ export function ChatModal() {
                   <div className="p-8 text-center text-gray-500">
                     <MessageCircle className="h-12 w-12 mx-auto mb-4 opacity-50" />
                     <p>No conversations yet</p>
-                    <p className="text-sm">Start chatting with suppliers about products you're interested in!</p>
+                    <p className="text-sm">Start chatting with suppliers about products you&apos;re interested in!</p>
                   </div>
                 ) : (
                   chatRooms.map((room) => (
@@ -152,9 +153,11 @@ export function ChatModal() {
             <div className="flex-1 flex flex-col">
               {/* Product Info Bar */}
               <div className="p-3 bg-gray-50 border-b flex items-center space-x-3">
-                <img
+                <Image
                   src={activeChatRoom.productImage || "/placeholder.svg"}
                   alt={activeChatRoom.productName}
+                  width={40}
+                  height={40}
                   className="h-10 w-10 rounded object-cover"
                 />
                 <div>

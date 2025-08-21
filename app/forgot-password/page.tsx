@@ -96,7 +96,7 @@ export default function ForgotPasswordPage() {
               <div className="text-center mb-8">
                 <h1 className="text-3xl font-bold mb-2">Forgot Password?</h1>
                 <p className="text-muted-foreground">
-                  No worries! Enter your email address and we'll send you a link to reset your password.
+                  No worries! Enter your email address and we&apos;ll send you a link to reset your password.
                 </p>
               </div>
 
@@ -157,7 +157,7 @@ export default function ForgotPasswordPage() {
                 </div>
                 <h1 className="text-3xl font-bold mb-2">Check Your Email</h1>
                 <p className="text-muted-foreground">
-                  We've sent a password reset link to <strong>{email}</strong>
+                  We&apos;ve sent a password reset link to <strong>{email}</strong>
                 </p>
               </div>
 
@@ -172,7 +172,7 @@ export default function ForgotPasswordPage() {
                           <li>• Check your email inbox for the reset link</li>
                           <li>• Click the link to create a new password</li>
                           <li>• The link will expire in 24 hours</li>
-                          <li>• Check your spam folder if you don't see the email</li>
+                          <li>• Check your spam folder if you don&apos;t see the email</li>
                         </ul>
                       </AlertDescription>
                     </Alert>
@@ -196,7 +196,7 @@ export default function ForgotPasswordPage() {
             <div className="bg-muted/50 rounded-lg p-6">
               <h3 className="font-semibold mb-2">Still Need Help?</h3>
               <p className="text-sm text-muted-foreground mb-4">
-                If you're having trouble resetting your password, our support team is here to help.
+                If you&apos;re having trouble resetting your password, our support team is here to help.
               </p>
               <div className="flex flex-col sm:flex-row gap-2 justify-center text-sm">
                 <Link href="/contact" className="text-primary hover:underline">

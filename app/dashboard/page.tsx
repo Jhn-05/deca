@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import {
   Search,
@@ -322,7 +323,7 @@ export default function DashboardPage() {
               <div className="space-y-6">
                 <div>
                   <h1 className="text-3xl font-bold mb-2">Welcome back, {userData.firstName}!</h1>
-                  <p className="text-muted-foreground">Here's what's happening with your account today.</p>
+                  <p className="text-muted-foreground">Here&apos;s what&apos;s happening with your account today.</p>
                 </div>
 
                 {/* Stats Cards */}
@@ -539,9 +540,11 @@ export default function DashboardPage() {
                     <div className="space-y-4">
                       {sellerProducts.map((product) => (
                         <div key={product.id} className="flex items-center space-x-4 border rounded-lg p-4">
-                          <img
+                          <Image
                             src={product.image || "/placeholder.svg"}
                             alt={product.name}
+                            width={64}
+                            height={64}
                             className="h-16 w-16 rounded-lg object-cover"
                           />
                           <div className="flex-1">

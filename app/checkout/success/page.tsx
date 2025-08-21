@@ -130,7 +130,7 @@ export default function CheckoutSuccessPage() {
                 <div>
                   <p className="font-medium">Order Processing</p>
                   <p className="text-sm text-muted-foreground">
-                    We'll prepare your items for shipment within 24 hours.
+                    We&apos;ll prepare your items for shipment within 24 hours.
                   </p>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function CheckoutSuccessPage() {
                 <div>
                   <p className="font-medium">Shipping Notification</p>
                   <p className="text-sm text-muted-foreground">
-                    You'll receive an SMS with tracking details once shipped.
+                    You&apos;ll receive an SMS with tracking details once shipped.
                   </p>
                 </div>
               </div>
