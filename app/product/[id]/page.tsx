@@ -9,7 +9,6 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { AddToCartButton } from "@/components/add-to-cart-button"
-import { ProductChatButton } from "@/components/product-chat-button"
 
 // Mock product data - in a real app, this would come from an API
 const getProductById = (id: string) => {
@@ -304,13 +303,6 @@ export default function ProductPage() {
 
                 <div className="grid grid-cols-1 gap-3">
                   <AddToCartButton product={product} quantity={quantity} />
-                  <ProductChatButton
-                    productId={product.id.toString()}
-                    productName={product.name}
-                    productImage={product.images[0]}
-                    supplierId={product.supplierId}
-                    supplierName={product.supplierName}
-                  />
                 </div>
 
                 <div className="flex space-x-2">

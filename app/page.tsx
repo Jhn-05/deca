@@ -1,15 +1,13 @@
 "use client"
 import { useState } from "react"
 import Link from "next/link"
-import { Search, ShoppingCart, User, MessageCircle, TrendingUp, Package, Users, BarChart3 } from "lucide-react"
+import { Search, ShoppingCart, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { useAuth } from "@/lib/auth-context"
 import { useCart } from "@/lib/cart-context"
-import { useChat } from "@/lib/chat-context"
-import { ChatButton } from "@/components/chat-button"
 
 const categories = [
   { name: "Electronics", icon: "📱", count: 156 },
@@ -66,15 +64,9 @@ const featuredProducts = [
 export default function HomePage() {
   const { user, isAuthenticated } = useAuth()
   const { items } = useCart()
-  const { messages, unreadCount } = useChat()
   const [searchQuery, setSearchQuery] = useState("")
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0)
-  const totalMessages = messages.length
-  const activeChats = new Set(messages.map((m) => m.productId)).size
-  const negotiations = messages.filter(
-    (m) => m.message.toLowerCase().includes("price") || m.message.toLowerCase().includes("negotiate"),
-  ).length
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -102,8 +94,6 @@ export default function HomePage() {
             </div>
 
             <div className="flex items-center space-x-4">
-              <ChatButton />
-
               <Link href="/cart" className="relative">
                 <Button variant="ghost" size="sm" className="relative">
                   <ShoppingCart className="h-5 w-5" />
@@ -134,81 +124,6 @@ export default function HomePage() {
           </div>
         </div>
       </header>
-
-      {/* Live Chat Dashboard Section - Only show for authenticated users */}
-      {isAuthenticated && (
-        <section className="bg-gradient-to-r from-blue-50 to-green-50 py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Live Chat Dashboard</h2>
-              <p className="text-gray-600">Manage your conversations and negotiations with suppliers</p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Total Messages</CardTitle>
-                  <MessageCircle className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{totalMessages}</div>
-                  <p className="text-xs text-muted-foreground">All conversations</p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Unread Messages</CardTitle>
-                  <Badge variant="destructive" className="h-4 w-4 p-0 flex items-center justify-center text-xs">
-                    {unreadCount}
-                  </Badge>
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold text-red-600">{unreadCount}</div>
-                  <p className="text-xs text-muted-foreground">Need attention</p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Active Chats</CardTitle>
-                  <Users className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{activeChats}</div>
-                  <p className="text-xs text-muted-foreground">Ongoing conversations</p>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                  <CardTitle className="text-sm font-medium">Negotiations</CardTitle>
-                  <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                </CardHeader>
-                <CardContent>
-                  <div className="text-2xl font-bold">{negotiations}</div>
-                  <p className="text-xs text-muted-foreground">Price discussions</p>
-                </CardContent>
-              </Card>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-green-600 hover:bg-green-700">
-                <MessageCircle className="h-5 w-5 mr-2" />
-                Open Chat
-              </Button>
-              <Button variant="outline" size="lg">
-                <Package className="h-5 w-5 mr-2" />
-                Browse Products
-              </Button>
-              <Button variant="outline" size="lg">
-                <BarChart3 className="h-5 w-5 mr-2" />
-                View Negotiations
-              </Button>
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* Hero Section */}
       <section className="bg-gradient-to-r from-green-600 to-blue-600 text-white py-20">
@@ -313,12 +228,6 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div>
-              <h3 className="text-xl font-bold mb-4">ShopHub</h3>
-              <p className="text-gray-400 mb-4">
-                Your trusted online shopping destination in Malawi. Quality products, great prices, fast delivery.
-              </p>
-            </div>
-            <div>
               <h4 className="font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-gray-400">
                 <li>
@@ -344,26 +253,21 @@ export default function HomePage() {
               </ul>
             </div>
             <div>
-              <h4 className="font-semibold mb-4">Customer Service</h4>
+              <h4 className="font-semibold mb-4">FAQ</h4>
               <ul className="space-y-2 text-gray-400">
-                <li>
-                  <Link href="/contact" className="hover:text-white">
-                    Contact Us
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/shipping" className="hover:text-white">
-                    Shipping Info
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/returns" className="hover:text-white">
-                    Returns
-                  </Link>
-                </li>
                 <li>
                   <Link href="/faq" className="hover:text-white">
                     FAQ
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="hover:text-white">
+                    Terms and Conditions
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/policy" className="hover:text-white">
+                    Policy
                   </Link>
                 </li>
               </ul>
@@ -389,6 +293,26 @@ export default function HomePage() {
                 <li>
                   <Link href="/partnerships" className="hover:text-white">
                     Partnerships
+                  </Link>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-semibold mb-4">Company</h4>
+              <ul className="space-y-2 text-gray-400">
+                <li>
+                  <Link href="/about" className="hover:text-white">
+                    About Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact" className="hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/report" className="hover:text-white">
+                    Report
                   </Link>
                 </li>
               </ul>

@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useCart } from "@/lib/cart-context"
 import { useAuth } from "@/lib/auth-context"
-import { ChatButton } from "@/components/chat-button"
 
 export function CartButton() {
   const { getTotalItems } = useCart()
@@ -17,7 +16,6 @@ export function CartButton() {
 
   return (
     <div className="flex items-center space-x-2">
-      <ChatButton />
       <Link href={href}>
         <Button variant="ghost" size="sm" className="relative">
           <ShoppingCart className="h-5 w-5" />

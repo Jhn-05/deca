@@ -4,7 +4,7 @@ import { useState, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { Minus, Plus, Trash2, ArrowLeft, ShoppingBag, Truck, Shield } from "lucide-react"
+import { Minus, Plus, Trash2, ArrowLeft, ShoppingBag, Shield } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -275,17 +275,6 @@ export default function CartPage() {
                   )}
 
                   <div className="flex justify-between">
-                    <span>Shipping:</span>
-                    <span>
-                      {shipping === 0 ? (
-                        <span className="text-green-600">FREE</span>
-                      ) : (
-                        `MWK ${shipping.toLocaleString()}`
-                      )}
-                    </span>
-                  </div>
-
-                  <div className="flex justify-between">
                     <span>Tax (16.5%):</span>
                     <span>MWK {tax.toLocaleString()}</span>
                   </div>
@@ -305,16 +294,10 @@ export default function CartPage() {
                 </CardContent>
               </Card>
 
-              {/* Shipping Info */}
+              {/* Security Info */}
               <Card>
                 <CardContent className="p-4">
                   <div className="space-y-3 text-sm">
-                    <div className="flex items-center">
-                      <Truck className="h-4 w-4 mr-3 text-green-600" />
-                      <span>
-                        {shipping === 0 ? "Free delivery on this order!" : "Free delivery on orders over MWK 100,000"}
-                      </span>
-                    </div>
                     <div className="flex items-center">
                       <Shield className="h-4 w-4 mr-3 text-blue-600" />
                       <span>Secure checkout with multiple payment options</span>

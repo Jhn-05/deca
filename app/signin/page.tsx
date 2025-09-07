@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { Eye, EyeOff, ShoppingCart, ArrowLeft } from "lucide-react"
@@ -33,12 +33,6 @@ export default function SignInPage() {
   const cartItems = getTotalItems()
   const cartTotal = getTotalPrice()
 
-  useEffect(() => {
-    if (isAuthenticated) {
-      router.push(redirectUrl)
-    }
-  }, [isAuthenticated, router, redirectUrl])
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
@@ -62,7 +56,7 @@ export default function SignInPage() {
     }
   }
 
-  if (isAuthenticated) {
+  if (isAuthenticated && isLoading) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">

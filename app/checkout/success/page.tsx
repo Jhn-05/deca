@@ -10,7 +10,6 @@ export default function CheckoutSuccessPage() {
     orderId: "ORD-2024-001",
     total: 453600,
     paymentMethod: "Airtel Money",
-    estimatedDelivery: "2-3 business days",
     trackingNumber: "TRK123456789",
   }
 
@@ -65,11 +64,6 @@ export default function CheckoutSuccessPage() {
                     Paid
                   </Badge>
                 </div>
-              </div>
-
-              <div className="flex justify-between items-center">
-                <span>Estimated Delivery</span>
-                <span className="font-medium">{orderDetails.estimatedDelivery}</span>
               </div>
 
               <div className="flex justify-between items-center">
@@ -140,9 +134,9 @@ export default function CheckoutSuccessPage() {
                   <span className="text-xs font-semibold text-blue-600">2</span>
                 </div>
                 <div>
-                  <p className="font-medium">Shipping Notification</p>
+                  <p className="font-medium">Seller Notification</p>
                   <p className="text-sm text-muted-foreground">
-                    You'll receive an SMS with tracking details once shipped.
+                    The seller will be notified and will prepare your order for pickup.
                   </p>
                 </div>
               </div>
@@ -152,9 +146,9 @@ export default function CheckoutSuccessPage() {
                   <span className="text-xs font-semibold text-blue-600">3</span>
                 </div>
                 <div>
-                  <p className="font-medium">Delivery</p>
+                  <p className="font-medium">Order Ready</p>
                   <p className="text-sm text-muted-foreground">
-                    Your order will be delivered within 2-3 business days.
+                    You'll receive an SMS notification when your order is ready for collection.
                   </p>
                 </div>
               </div>
@@ -165,7 +159,7 @@ export default function CheckoutSuccessPage() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/orders">
               <Button variant="outline" className="w-full sm:w-auto bg-transparent">
-                Track Your Order
+                View Your Orders
               </Button>
             </Link>
             <Link href="/products">
@@ -174,21 +168,6 @@ export default function CheckoutSuccessPage() {
                 <ArrowRight className="h-4 w-4 ml-2" />
               </Button>
             </Link>
-          </div>
-
-          {/* Contact Support */}
-          <div className="mt-12 p-6 bg-muted/50 rounded-lg">
-            <h3 className="font-semibold mb-2">Need Help?</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              If you have any questions about your order, our customer support team is here to help.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-2 justify-center text-sm">
-              <span>📞 Call: +265 1 234 567</span>
-              <span className="hidden sm:inline">•</span>
-              <span>📧 Email: support@shophub.mw</span>
-              <span className="hidden sm:inline">•</span>
-              <span>💬 WhatsApp: +265 991 234 567</span>
-            </div>
           </div>
         </div>
       </div>

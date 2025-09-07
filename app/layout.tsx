@@ -6,16 +6,14 @@ import { CartProvider } from "@/lib/cart-context"
 import { AuthProvider } from "@/lib/auth-context"
 import { SupplierAuthProvider } from "@/lib/supplier-auth-context"
 import { OrdersProvider } from "@/lib/orders-context"
-import { ChatProvider } from "@/lib/chat-context"
 import { Toaster } from "@/components/ui/toaster"
-import { ChatModal } from "@/components/chat-modal"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "ShopHub - Your Online Shopping Destination",
   description: "Discover amazing products at great prices on ShopHub Malawi",
-    generator: 'v0.dev'
+  generator: "v0.dev",
 }
 
 export default function RootLayout({
@@ -30,11 +28,8 @@ export default function RootLayout({
           <SupplierAuthProvider>
             <CartProvider>
               <OrdersProvider>
-                <ChatProvider>
-                  {children}
-                  <ChatModal />
-                  <Toaster />
-                </ChatProvider>
+                {children}
+                <Toaster />
               </OrdersProvider>
             </CartProvider>
           </SupplierAuthProvider>
